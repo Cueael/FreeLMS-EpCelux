@@ -2,6 +2,8 @@
 
 A three-page responsive website for FreeLMS Caribbean / USUANE LaDea FreeLMS Education.
 
+Contact: [Epelux@gmail.Com](mailto:Epelux@gmail.Com)
+
 ## Pages
 
 - `index.html` — Home
