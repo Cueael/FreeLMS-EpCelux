@@ -23,23 +23,64 @@
     <section class="page-heading">
       <p class="eyebrow">Learning control center</p>
       <h1>XeCpanel</h1>
-      <p>Organize your learning journey and keep your goals visible.</p>
+      <p>Explore FreeLMS learning subscriptions and career opportunities.</p>
     </section>
 
     <section class="section panel-layout">
       <article class="card"><h2>Learning dashboard</h2><p>Plan courses, track progress, and prepare for certificates.</p></article>
-      <article class="card"><h2>Resources</h2><p>Keep study guides, course links, and useful references together.</p></article>
-      <article class="card"><h2>Community</h2><p>Share knowledge and connect with other motivated learners.</p></article>
+      <article class="card"><h2>Career information</h2><p>Explore learning paths and career resources for members aged 18–46.</p></article>
+      <article class="card"><h2>Financial services</h2><p>FreeLMS learning is free; separately requested services may carry a published service charge.</p></article>
     </section>
 
     <section class="section narrow">
-      <h2>Set a learning goal</h2>
-      <form id="goal-form">
-        <label for="goal">What would you like to learn?</label>
-        <input id="goal" name="goal" type="text" placeholder="Example: Digital marketing" required>
-        <button class="button" type="submit">Save goal</button>
+      <h2>Educational subscription</h2>
+      <p>Complete this interest form if you are 18–46 and would like to receive information about FreeLMS Caribbean learning.</p>
+
+      <form id="subscription-form">
+        <label for="first-name">First name</label>
+        <input id="first-name" name="firstName" type="text" autocomplete="given-name" required>
+
+        <label for="last-name">Last name</label>
+        <input id="last-name" name="lastName" type="text" autocomplete="family-name" required>
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+
+        <label for="age-range">Age range</label>
+        <select id="age-range" name="ageRange" required>
+          <option value="">Select an age range</option>
+          <option value="18-25">18–25</option>
+          <option value="26-35">26–35</option>
+          <option value="36-46">36–46</option>
+        </select>
+
+        <label for="city-department">City and department</label>
+        <input id="city-department" name="cityDepartment" type="text" autocomplete="address-level2" required>
+
+        <label for="learning-interests">Learning interests</label>
+        <textarea id="learning-interests" name="learningInterests" rows="5" placeholder="Careers, courses, certificates, or financial education" required></textarea>
+
+        <label class="consent-row">
+          <input id="subscription-consent" name="subscriptionConsent" type="checkbox" required>
+          <span>I consent to receive educational subscription information by email.</span>
+        </label>
+
+        <button class="button" type="submit">Submit interest</button>
       </form>
-      <p id="goal-status" role="status"></p>
+      <p id="subscription-status" role="status" aria-live="polite"></p>
+
+      <div class="notice-card">
+        <h3>Privacy notice · PN282/ABN282 Supervisions</h3>
+        <p>FreeLMS CARIBBEAN, .LDA may review submitted interest and contact eligible subscribers by email. It does not request online proof of identity, national-ID images, wallet PINs, passwords, or one-time codes. Identity verification is conducted only in person when legitimately required.</p>
+        <p>Suspected Internet crime may be reported to the <a href="https://www.ic3.gov" target="_blank" rel="noopener noreferrer">FBI Internet Crime Complaint Center (IC3)</a>. An IC3 report does not guarantee an arrest or recovery.</p>
+        <p>Do not send confidential identity or payment information through this interest form.</p>
+      </div>
+
+      <div class="notice-card">
+        <h3>Payment and support</h3>
+        <p>NatCASH partner agent: <strong>330057</strong>. Fees are for separately identified services, not for access to free learning.</p>
+        <a class="button" href="https://chat.whatsapp.com/FLAhdXWaDtkLOxAe0OeHvV?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer">Open WhatsApp support</a>
+      </div>
     </section>
   </main>
 

@@ -66,7 +66,11 @@ main { min-height: calc(100vh - 150px); }
 .panel-layout { display: grid; grid-template-columns: repeat(3, 1fr); }
 .narrow { max-width: 720px; }
 .narrow form { display: grid; gap: 12px; }
-.narrow input { width: 100%; padding: 12px; border: 1px solid #bbc7cc; border-radius: 6px; font-size: 1rem; }
+.narrow input, .narrow select, .narrow textarea { width: 100%; padding: 12px; border: 1px solid #bbc7cc; border-radius: 6px; font-size: 1rem; }
+.consent-row { display: flex; align-items: flex-start; gap: 10px; }
+.consent-row input { width: auto; margin-top: 5px; }
+.notice-card { margin-top: 24px; padding: 24px; border: 1px solid #dde4e7; border-radius: 12px; background: white; }
+.notice-card h3 { color: var(--navy); }
 .center-action { margin-top: 32px; text-align: center; }
 
 footer { padding: 24px; background: var(--navy); color: white; text-align: center; }
