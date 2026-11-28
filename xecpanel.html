@@ -72,6 +72,32 @@
       <p id="subscription-status" role="status" aria-live="polite"></p>
 
       <div class="notice-card">
+        <h3>Student progress submission</h3>
+        <p>Students can prepare an email to submit progress reports, documents, photos, or URL links for review and analysis by FreeLMS Caribbean.</p>
+
+        <form id="progress-form">
+          <label for="student-name">Student name</label>
+          <input id="student-name" name="studentName" type="text" autocomplete="name" required>
+
+          <label for="student-email">Student email</label>
+          <input id="student-email" name="studentEmail" type="email" autocomplete="email" required>
+
+          <label for="course-name">Course or learning activity</label>
+          <input id="course-name" name="courseName" type="text" required>
+
+          <label for="progress-report">Progress report</label>
+          <textarea id="progress-report" name="progressReport" rows="5" placeholder="Describe completed work, results, goals, or areas needing support" required></textarea>
+
+          <label for="progress-url">Document, photo, or URL link (optional)</label>
+          <input id="progress-url" name="progressUrl" type="url" placeholder="https://example.com/progress-document">
+
+          <button class="button" type="submit">Prepare progress email</button>
+        </form>
+        <p id="progress-status" role="status" aria-live="polite"></p>
+        <p><small>Recipients: USUANELaDea@Yahoo.Com and EpCeluX@Gmail.Com. After the email application opens, attach the document or photo manually before sending.</small></p>
+      </div>
+
+      <div class="notice-card">
         <h3>Privacy notice · PN282/ABN282 Supervisions</h3>
         <p>FreeLMS CARIBBEAN, .LDA may review submitted interest and contact eligible subscribers by email. It does not request online proof of identity, national-ID images, wallet PINs, passwords, or other confidential verification secrets through this form.</p>
         <p>Suspected Internet crime may be reported to the <a href="https://www.ic3.gov" target="_blank" rel="noopener noreferrer">FBI Internet Crime Complaint Center (IC3)</a>. An IC3 report does not create a direct relationship with any enforcement agency.</p>
