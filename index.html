@@ -6,6 +6,22 @@
   <meta name="description" content="FreeLMS Caribbean education and learning resources.">
   <title>FreeLMS Caribbean | Home</title>
   <link rel="stylesheet" href="styles.css">
+  <style>
+    .translate-bar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      padding: 10px 6%;
+      background: #fff;
+      border-bottom: 1px solid #e5e9ec;
+      font-weight: 700;
+    }
+    .translate-bar #google_translate_element { min-height: 32px; }
+    @media (max-width: 760px) {
+      .translate-bar { justify-content: flex-start; padding-inline: 24px; }
+    }
+  </style>
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -23,6 +39,11 @@
       <a href="eptrades.html">EpTRADES</a>
     </nav>
   </header>
+
+  <div class="translate-bar" role="region" aria-label="Page translation">
+    <span>Translate this page:</span>
+    <div id="google_translate_element"></div>
+  </div>
 
   <main>
     <section class="hero">
@@ -66,5 +87,16 @@
   </main>
 
   <footer><p>© <span id="year"></span> FreeLMS CARIBBEAN, .LDA · <a href="mailto:Epelux@gmail.Com">Epelux@gmail.Com</a></p></footer>
+
+  <script>
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'fr,ht',
+        autoDisplay: false
+      }, 'google_translate_element');
+    }
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
