@@ -33,6 +33,13 @@ if (window.location.pathname.toLowerCase().endsWith('/xecpanel.html')) {
       grade: '100%',
       agenda: 'Commission InNET',
       todo: 'eWallet Insight Policy Agents Of North West Hispaniola, North Haïti.'
+    },
+    {
+      name: 'Cordonates General Northerns, Louis Ostain #VIKTWA SOLUTION FormLEIN',
+      ldapoints: '25',
+      grade: '100%',
+      agenda: "L'Etat & State agent",
+      todo: 'CG. Native empower the Insight Policy CEO.'
     }
   ];
 
