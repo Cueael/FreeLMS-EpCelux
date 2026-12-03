@@ -26,6 +26,13 @@ if (window.location.pathname.toLowerCase().endsWith('/xecpanel.html')) {
       grade: '19%',
       agenda: 'Commission communicator',
       todo: 'Enforce the Insight Policy CEO.'
+    },
+    {
+      name: 'Reverend Pst. Reginald Duval',
+      ldapoints: '25',
+      grade: '100%',
+      agenda: 'Commission InNET',
+      todo: 'eWallet Insight Policy Agents Of North West Hispaniola, North Haïti.'
     }
   ];
 
