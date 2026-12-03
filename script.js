@@ -19,6 +19,13 @@ if (window.location.pathname.toLowerCase().endsWith('/xecpanel.html')) {
       grade: '100%',
       agenda: 'Manager',
       todo: 'Connects all places that moves a business with FreeLMS CARIBBEAN, .LDA.'
+    },
+    {
+      name: 'Jonas Brisseau',
+      ldapoints: '52',
+      grade: '19%',
+      agenda: 'Commission communicator',
+      todo: 'Enforce the Insight Policy CEO.'
     }
   ];
 
