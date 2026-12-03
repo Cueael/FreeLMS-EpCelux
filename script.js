@@ -35,29 +35,61 @@ if (window.location.pathname.toLowerCase().endsWith('/xecpanel.html')) {
   recordsHeading.textContent = 'Student achievement records';
   recordsSection.append(recordsHeading);
 
-  for (const record of studentRecords) {
-    const card = document.createElement('article');
-    card.className = 'notice-card';
-    const name = document.createElement('h3');
-    name.textContent = record.name;
-    card.append(name);
+  const searchLabel = document.createElement('label');
+  searchLabel.htmlFor = 'student-record-search';
+  searchLabel.textContent = 'Search records by student name or agenda';
+  const searchInput = document.createElement('input');
+  searchInput.id = 'student-record-search';
+  searchInput.type = 'search';
+  searchInput.placeholder = 'Enter a student name or agenda';
+  searchInput.setAttribute('aria-controls', 'student-record-results');
+  recordsSection.append(searchLabel, searchInput);
 
-    for (const [label, value] of [
-      ['LDAPoints', record.ldapoints],
-      ['Grade', record.grade],
-      ['Agenda', record.agenda],
-      ['To do', record.todo]
-    ]) {
-      const detail = document.createElement('p');
-      const labelElement = document.createElement('strong');
-      labelElement.textContent = `${label}: `;
-      detail.append(labelElement, document.createTextNode(value));
-      card.append(detail);
+  const resultsContainer = document.createElement('div');
+  resultsContainer.id = 'student-record-results';
+  resultsContainer.setAttribute('aria-live', 'polite');
+  recordsSection.append(resultsContainer);
+
+  const renderRecords = (query = '') => {
+    const normalizedQuery = query.trim().toLocaleLowerCase();
+    const matchingRecords = studentRecords.filter((record) =>
+      `${record.name} ${record.agenda}`.toLocaleLowerCase().includes(normalizedQuery)
+    );
+    resultsContainer.replaceChildren();
+
+    if (matchingRecords.length === 0) {
+      const noResults = document.createElement('p');
+      noResults.textContent = 'No student records match your search.';
+      resultsContainer.append(noResults);
+      return;
     }
 
-    recordsSection.append(card);
-  }
+    for (const record of matchingRecords) {
+      const card = document.createElement('article');
+      card.className = 'notice-card';
+      const name = document.createElement('h3');
+      name.textContent = record.name;
+      card.append(name);
 
+      for (const [label, value] of [
+        ['LDAPoints', record.ldapoints],
+        ['Grade', record.grade],
+        ['Agenda', record.agenda],
+        ['To do', record.todo]
+      ]) {
+        const detail = document.createElement('p');
+        const labelElement = document.createElement('strong');
+        labelElement.textContent = `${label}: `;
+        detail.append(labelElement, document.createTextNode(value));
+        card.append(detail);
+      }
+
+      resultsContainer.append(card);
+    }
+  };
+
+  searchInput.addEventListener('input', () => renderRecords(searchInput.value));
+  renderRecords();
   document.querySelector('main')?.append(recordsSection);
 }
 
