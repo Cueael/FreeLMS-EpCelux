@@ -28,6 +28,13 @@ if (window.location.pathname.toLowerCase().endsWith('/xecpanel.html')) {
       todo: 'Enforce the Insight Policy CEO.'
     },
     {
+      name: 'Mr. ADJISSO Eric',
+      ldapoints: '25',
+      grade: '100%',
+      agenda: 'Commission communicator in Regents Benin — Ensure America/Professors agenda',
+      todo: 'Enforce the Insight Policy CEO, to CFC Benin, IMF there in Africa and with, & EUROPEAN UNION.'
+    },
+    {
       name: 'Reverend Pst. Reginald Duval',
       ldapoints: '25',
       grade: '100%',
@@ -109,7 +116,7 @@ if (window.location.pathname.toLowerCase().endsWith('/xecpanel.html')) {
 
 const subscriptionForm = document.querySelector('#subscription-form');
 subscriptionForm?.addEventListener('submit', (event) => {
-  event.preventDefault();
+  event.preventEventDefault();
 
   const data = new FormData(subscriptionForm);
   const ageRange = String(data.get('ageRange') || '');
