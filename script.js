@@ -6,8 +6,10 @@ menuToggle?.addEventListener('click', () => {
   menuToggle.setAttribute('aria-expanded', String(isOpen));
 });
 
-const year = document.querySelector('#year');
-if (year) year.textContent = new Date().getFullYear();
+const footerParagraph = document.querySelector('footer p');
+if (footerParagraph) {
+  footerParagraph.innerHTML = '© 2026 FreeLMS CARIBBEAN, .LDA · <a href="mailto:Epcelux@gmail.Com">Epcelux@gmail.Com</a>. Since 4th Of 07 2021';
+}
 
 const subscriptionForm = document.querySelector('#subscription-form');
 subscriptionForm?.addEventListener('submit', (event) => {
