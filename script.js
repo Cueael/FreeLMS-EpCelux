@@ -11,6 +11,49 @@ if (footerParagraph) {
   footerParagraph.innerHTML = '© 2026 FreeLMS CARIBBEAN, .LDA · <a href="mailto:Epcelux@gmail.Com">Epcelux@gmail.Com</a>. Since 4th Of 07 2021';
 }
 
+if (window.location.pathname.toLowerCase().endsWith('/xecpanel.html')) {
+  const studentRecords = [
+    {
+      name: 'EVIENS Celucien',
+      ldapoints: '457,234',
+      grade: '100%',
+      agenda: 'Manager',
+      todo: 'Connects all places that moves a business with FreeLMS CARIBBEAN, .LDA.'
+    }
+  ];
+
+  const recordsSection = document.createElement('section');
+  recordsSection.className = 'section narrow';
+  const recordsHeading = document.createElement('h2');
+  recordsHeading.textContent = 'Student achievement records';
+  recordsSection.append(recordsHeading);
+
+  for (const record of studentRecords) {
+    const card = document.createElement('article');
+    card.className = 'notice-card';
+    const name = document.createElement('h3');
+    name.textContent = record.name;
+    card.append(name);
+
+    for (const [label, value] of [
+      ['LDAPoints', record.ldapoints],
+      ['Grade', record.grade],
+      ['Agenda', record.agenda],
+      ['To do', record.todo]
+    ]) {
+      const detail = document.createElement('p');
+      const labelElement = document.createElement('strong');
+      labelElement.textContent = `${label}: `;
+      detail.append(labelElement, document.createTextNode(value));
+      card.append(detail);
+    }
+
+    recordsSection.append(card);
+  }
+
+  document.querySelector('main')?.append(recordsSection);
+}
+
 const subscriptionForm = document.querySelector('#subscription-form');
 subscriptionForm?.addEventListener('submit', (event) => {
   event.preventDefault();
