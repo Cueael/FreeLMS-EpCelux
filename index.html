@@ -27,9 +27,29 @@
     }
     .aer-compliance h2 { margin-top: 0; }
     .aer-compliance p { line-height: 1.65; }
+    .payment-support-form {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .payment-support-form label { display: grid; gap: 6px; font-weight: 700; }
+    .payment-support-form input {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid #bbc7cc;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+    .payment-support-form .whatsapp-action {
+      grid-column: 1 / -1;
+      justify-self: start;
+      margin-top: 6px;
+    }
     @media (max-width: 760px) {
       .translate-bar { justify-content: flex-start; padding-inline: 24px; }
       .aer-compliance { margin-inline: 24px; }
+      .payment-support-form { grid-template-columns: 1fr; }
     }
   </style>
   <script src="script.js" defer></script>
@@ -76,12 +96,27 @@
       </div>
     </section>
 
-    <section class="aer-compliance" aria-labelledby="aer-compliance-title">
-      <h2 id="aer-compliance-title">A.E.R. Compliance – Affaires Économiques Régionales</h2>
-      <p><strong>Responsable:</strong> Choudely</p>
-      <p><strong>Équipe d’application et de renforcement de la communication</strong></p>
-      <p>Le Groupe Affaires Économiques Régionales gère les activités régionales pour Limbé — La Tortue, Hispaniola, Haïti.</p>
-      <p>Les frais appliqués concernent uniquement des services identifiés séparément et ne donnent pas accès aux contenus éducatifs gratuits. NatCASH : agent partenaire 330057. Les paiements doivent être effectués uniquement via les canaux autorisés. Le traitement est soumis aux exigences d’identité, de conformité, de lutte contre la fraude et de réglementations applicables. Toute collecte de fonds ou représentation officielle doit être documentée auprès des autorités compétentes des États-Unis et d’Haïti. Toutes les annonces doivent identifier avec précision l’entité responsable, ses agents autorisés, les frais applicables et l’utilisation des dons.</p>
+    <section class="aer-compliance" aria-labelledby="payment-support-title">
+      <h2 id="payment-support-title">Payment and support</h2>
+      <p><strong>NatCASH partner agent: 330057.</strong></p>
+      <p>Fees are for separately identified services, not for access to free learning.</p>
+
+      <form class="payment-support-form">
+        <label for="cash-to">You cashed to: Program?
+          <input id="cash-to" name="cashTo" type="text" placeholder="Program">
+        </label>
+        <label for="transcode">TransCode:
+          <input id="transcode" name="transcode" type="text" placeholder="Transaction code">
+        </label>
+        <label for="payer-name">Your Names:
+          <input id="payer-name" name="payerName" type="text" placeholder="Your full name">
+        </label>
+        <label for="amount-sent">Amount sent:
+          <input id="amount-sent" name="amountSent" type="text" inputmode="decimal" placeholder="Amount">
+        </label>
+        <a class="button whatsapp-action" href="https://chat.whatsapp.com/FLAhdXWaDtkLOxAe0OeHvV?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener noreferrer">Open WhatsApp support</a>
+      </form>
+
       <p>Aucune affiliation, approbation ou parrainage gouvernemental ne doit être revendiqué sans preuve juridique officielle valide.</p>
       <p><em>Ce contenu est informatif et ne constitue pas un avis juridique.</em></p>
     </section>
