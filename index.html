@@ -41,9 +41,11 @@
       border-radius: 6px;
       font-size: 1rem;
     }
-    .payment-support-form .whatsapp-action {
+    .payment-support-form .form-actions {
       grid-column: 1 / -1;
-      justify-self: start;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
       margin-top: 6px;
     }
     @media (max-width: 760px) {
@@ -100,22 +102,27 @@
       <h2 id="payment-support-title">Payment and support</h2>
       <p><strong>NatCASH partner agent: 330057.</strong></p>
       <p>Fees are for separately identified services, not for access to free learning.</p>
+      <p>NatCASH : agent partenaire 330057. Les paiements doivent être effectués uniquement via les canaux autorisés. Le traitement est soumis aux exigences d’identité, de conformité, de lutte contre la fraude et de réglementations applicables.</p>
 
-      <form class="payment-support-form">
+      <form id="payment-support-form" class="payment-support-form">
         <label for="cash-to">You cashed to: Program?
-          <input id="cash-to" name="cashTo" type="text" placeholder="Program">
+          <input id="cash-to" name="cashTo" type="text" placeholder="Program" required>
         </label>
         <label for="transcode">TransCode:
-          <input id="transcode" name="transcode" type="text" placeholder="Transaction code">
+          <input id="transcode" name="transcode" type="text" placeholder="Transaction code" required>
         </label>
         <label for="payer-name">Your Names:
-          <input id="payer-name" name="payerName" type="text" placeholder="Your full name">
+          <input id="payer-name" name="payerName" type="text" placeholder="Your full name" autocomplete="name" required>
         </label>
         <label for="amount-sent">Amount sent:
-          <input id="amount-sent" name="amountSent" type="text" inputmode="decimal" placeholder="Amount">
+          <input id="amount-sent" name="amountSent" type="text" inputmode="decimal" placeholder="Amount and currency" required>
         </label>
-        <a class="button whatsapp-action" href="https://chat.whatsapp.com/FLAhdXWaDtkLOxAe0OeHvV?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener noreferrer">Open WhatsApp support</a>
+        <div class="form-actions">
+          <button class="button" type="submit">Send transaction information by email</button>
+          <a class="button button-secondary" href="https://chat.whatsapp.com/FLAhdXWaDtkLOxAe0OeHvV?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener noreferrer">Open WhatsApp support</a>
+        </div>
       </form>
+      <p id="payment-support-status" role="status" aria-live="polite"></p>
 
       <p>Aucune affiliation, approbation ou parrainage gouvernemental ne doit être revendiqué sans preuve juridique officielle valide.</p>
       <p><em>Ce contenu est informatif et ne constitue pas un avis juridique.</em></p>
