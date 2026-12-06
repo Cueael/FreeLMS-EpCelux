@@ -8,7 +8,7 @@ menuToggle?.addEventListener('click', () => {
 
 const footerParagraph = document.querySelector('footer p');
 if (footerParagraph) {
-  footerParagraph.innerHTML = '© 2026 FreeLMS CARIBBEAN, .LDA · <a href="mailto:Epcelux@gmail.Com">Epcelux@gmail.Com</a>. Since 4th Of 07 2021';
+  footerParagraph.innerHTML = '© 2026 FreeLMS CARIBBEAN, .LDA · <a href="mailto:epcelux@gmail.com">epcelux@gmail.com</a>. Since 4th Of 07 2021';
 }
 
 if (window.location.pathname.toLowerCase().endsWith('/xecpanel.html')) {
@@ -116,7 +116,7 @@ if (window.location.pathname.toLowerCase().endsWith('/xecpanel.html')) {
 
 const subscriptionForm = document.querySelector('#subscription-form');
 subscriptionForm?.addEventListener('submit', (event) => {
-  event.preventDefault();
+  event.preventEvent();
 
   const data = new FormData(subscriptionForm);
   const ageRange = String(data.get('ageRange') || '');
@@ -143,4 +143,28 @@ subscriptionForm?.addEventListener('submit', (event) => {
   if (status) {
     status.textContent = 'Opening your email application. Review and send the prepared message to complete your interest submission.';
   }
+});
+
+const paymentSupportForm = document.querySelector('#payment-support-form');
+paymentSupportForm?.addEventListener('submit', (event) => {
+  event.preventDefault();
+
+  const data = new FormData(paymentSupportForm);
+  const subject = encodeURIComponent('FreeLMS Caribbean — NatCASH transaction information');
+  const body = encodeURIComponent([
+    'NatCASH partner agent: 330057',
+    `You cashed to — Program: ${data.get('cashTo')}`,
+    `TransCode: ${data.get('transcode')}`,
+    `Your Names: ${data.get('payerName')}`,
+    `Amount sent: ${data.get('amountSent')}`,
+    '',
+    'Please verify this transaction information.'
+  ].join('\n'));
+
+  const status = document.querySelector('#payment-support-status');
+  if (status) {
+    status.textContent = 'Opening your email application. Review the information and send it to epcelux@gmail.com.';
+  }
+
+  window.location.href = `mailto:epcelux@gmail.com?subject=${subject}&body=${body}`;
 });
