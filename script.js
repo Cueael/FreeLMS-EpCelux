@@ -8,7 +8,7 @@ menuToggle?.addEventListener('click', () => {
 
 const footerParagraph = document.querySelector('footer p');
 if (footerParagraph) {
-  footerParagraph.innerHTML = '© 2026 FreeLMS CARIBBEAN, .LDA · <a href="mailto:epcelux@gmail.com">epcelux@gmail.com</a>. Since 4th Of 07 2021';
+  footerParagraph.innerHTML = '© 2026 FreeLMS CARIBBEAN, .LDA · <a href="mailto:EpCeluX@Gmail.Com">EpCeluX@Gmail.Com</a> · <a href="mailto:es43643764intlmonchecksedu@gmail.com">es43643764intlmonchecksedu@gmail.com</a>. Since 4th Of 07 2021';
 }
 
 if (window.location.pathname.toLowerCase().endsWith('/xecpanel.html')) {
@@ -21,7 +21,7 @@ if (window.location.pathname.toLowerCase().endsWith('/xecpanel.html')) {
       todo: 'Connects all places that moves a business with FreeLMS CARIBBEAN, .LDA.'
     },
     {
-      name: 'Jonas Brisseau',
+      name: 'Jonas Brisse',
       ldapoints: '52',
       grade: '19%',
       agenda: 'Commission communicator',
@@ -45,7 +45,7 @@ if (window.location.pathname.toLowerCase().endsWith('/xecpanel.html')) {
       name: 'Cordonates General Northerns, Louis Ostain #VIKTWA SOLUTION FormLEIN',
       ldapoints: '25',
       grade: '100%',
-      agenda: "L'Etat & State agent",
+      agenda: 'L’Etat & State agent',
       todo: 'CG. Native empower the Insight Policy CEO.'
     }
   ];
@@ -116,7 +116,7 @@ if (window.location.pathname.toLowerCase().endsWith('/xecpanel.html')) {
 
 const subscriptionForm = document.querySelector('#subscription-form');
 subscriptionForm?.addEventListener('submit', (event) => {
-  event.preventEvent();
+  event.preventDefault();
 
   const data = new FormData(subscriptionForm);
   const ageRange = String(data.get('ageRange') || '');
@@ -160,11 +160,13 @@ paymentSupportForm?.addEventListener('submit', (event) => {
     '',
     'Please verify this transaction information.'
   ].join('\n'));
+  const to = 'EpCeluX@Gmail.Com';
+  const cc = 'es43643764intlmonchecksedu@gmail.com';
 
   const status = document.querySelector('#payment-support-status');
   if (status) {
-    status.textContent = 'Opening your email application. Review the information and send it to epcelux@gmail.com.';
+    status.textContent = 'Opening your email application with EpCeluX@Gmail.Com as the recipient and es43643764intlmonchecksedu@gmail.com copied (Cc). Review and send the message.';
   }
 
-  window.location.href = `mailto:epcelux@gmail.com?subject=${subject}&body=${body}`;
+  window.location.href = `mailto:${to}?cc=${encodeURIComponent(cc)}&subject=${subject}&body=${body}`;
 });
