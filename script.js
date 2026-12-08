@@ -8,7 +8,7 @@ menuToggle?.addEventListener('click', () => {
 
 const footerParagraph = document.querySelector('footer p');
 if (footerParagraph) {
-  footerParagraph.innerHTML = '© 2026 FreeLMS CARIBBEAN, .LDA · <a href="mailto:EpCeluX@Gmail.Com">EpCeluX@Gmail.Com</a> · <a href="mailto:es43643764intlmonchecksedu@gmail.com">es43643764intlmonchecksedu@gmail.com</a>. Since 4th Of 07 2021';
+  footerParagraph.innerHTML = '© 2026 FreeLMS CARIBBEAN, .LDA · <a href="mailto:es43643764intlmonchecksedu@gmail.com">es43643764intlmonchecksedu@gmail.com</a>. Since 4th Of 07 2021';
 }
 
 if (window.location.pathname.toLowerCase().endsWith('/xecpanel.html')) {
@@ -112,11 +112,10 @@ paymentSupportForm?.addEventListener('submit', (event) => {
     '',
     'Please verify this transaction information.'
   ].join('\n'));
-  const to = 'EpCeluX@Gmail.Com';
-  const cc = 'es43643764intlmonchecksedu@gmail.com';
+  const to = 'es43643764intlmonchecksedu@gmail.com';
   const status = document.querySelector('#payment-support-status');
   if (status) {
-    status.textContent = 'Opening your email application with EpCeluX@Gmail.Com in To and es43643764intlmonchecksedu@gmail.com in Cc. Confirm both fields before sending.';
+    status.textContent = 'Opening your email application with es43643764intlmonchecksedu@gmail.com in the To field. Review and send the message.';
   }
-  window.location.href = `mailto:${to}?subject=${subject}&cc=${cc}&body=${body}`;
+  window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
 });
