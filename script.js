@@ -74,6 +74,225 @@ if (window.location.pathname.toLowerCase().endsWith('/xecpanel.html')) {
   document.querySelector('main')?.append(recordsSection);
 }
 
+const achievementRecords = document.querySelector('#achievement-records');
+if (achievementRecords) {
+  const openingBalance = Number(achievementRecords.dataset.openingBalance);
+  const config = window.FREELMS_SUPABASE_CONFIG;
+  const recordsStatus = document.querySelector('#records-status');
+  const recordsBalance = document.querySelector('#records-balance-value');
+  const recordsList = document.querySelector('#records-list');
+  const loginForm = document.querySelector('#records-login-form');
+  const staffControls = document.querySelector('#records-staff-controls');
+  const recordsForm = document.querySelector('#records-form');
+  const cancelEditButton = document.querySelector('#records-cancel-edit');
+  const formatPoints = new Intl.NumberFormat('en-US');
+  let accessToken = null;
+  let editingRecordId = null;
+
+  const setRecordsStatus = (message) => {
+    recordsStatus.textContent = message;
+  };
+
+  const apiRequest = async (path, options = {}) => {
+    const response = await fetch(`${config.url.replace(/\/+$/, '')}/${path}`, {
+      ...options,
+      headers: {
+        apikey: config.anonKey,
+        Authorization: `Bearer ${accessToken || config.anonKey}`,
+        ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+        ...options.headers
+      }
+    });
+    const responseText = await response.text();
+    const responseBody = responseText ? JSON.parse(responseText) : null;
+    if (!response.ok) {
+      if (response.status === 401 && accessToken) {
+        accessToken = null;
+        staffControls.hidden = true;
+        loginForm.hidden = false;
+      }
+      throw new Error(responseBody?.message || responseBody?.msg || responseBody?.error_description || `Request failed (${response.status}).`);
+    }
+    return responseBody;
+  };
+
+  const beginEdit = (record) => {
+    editingRecordId = record.id;
+    recordsForm.elements.studentName.value = record.student_name;
+    recordsForm.elements.points.value = record.ldapoints_delta;
+    recordsForm.elements.grade.value = record.grade || '';
+    recordsForm.elements.agenda.value = record.agenda || '';
+    document.querySelector('#records-form-title').textContent = 'Edit record';
+    recordsForm.querySelector('button[type="submit"]').textContent = 'Update record';
+    cancelEditButton.hidden = false;
+    recordsForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+
+  const clearEdit = () => {
+    editingRecordId = null;
+    recordsForm.reset();
+    document.querySelector('#records-form-title').textContent = 'Add a record';
+    recordsForm.querySelector('button[type="submit"]').textContent = 'Save record';
+    cancelEditButton.hidden = true;
+  };
+
+  const loadRecords = async () => {
+    setRecordsStatus('Loading achievement records…');
+    const records = await apiRequest(
+      'rest/v1/student_achievement_records?select=id,student_name,ldapoints_delta,grade,agenda,created_at&order=created_at.desc'
+    );
+    const adjustmentTotal = records.reduce((total, record) => total + record.ldapoints_delta, 0);
+    recordsBalance.textContent = `${formatPoints.format(openingBalance + adjustmentTotal)} LDAPoints`;
+    recordsList.replaceChildren();
+
+    if (records.length === 0) {
+      const emptyMessage = document.createElement('p');
+      emptyMessage.textContent = 'No achievement adjustments have been added yet.';
+      recordsList.append(emptyMessage);
+    }
+
+    for (const record of records) {
+      const card = document.createElement('article');
+      card.className = 'notice-card';
+      const name = document.createElement('h3');
+      name.textContent = record.student_name;
+      card.append(name);
+
+      const points = document.createElement('p');
+      const pointsLabel = document.createElement('strong');
+      pointsLabel.textContent = 'LDAPoints: ';
+      points.append(pointsLabel, document.createTextNode(`${record.ldapoints_delta > 0 ? '+' : ''}${formatPoints.format(record.ldapoints_delta)}`));
+      card.append(points);
+
+      for (const [label, value] of [['Grade', record.grade], ['Agenda or note', record.agenda]]) {
+        if (!value) continue;
+        const detail = document.createElement('p');
+        const labelElement = document.createElement('strong');
+        labelElement.textContent = `${label}: `;
+        detail.append(labelElement, document.createTextNode(value));
+        card.append(detail);
+      }
+
+      if (accessToken) {
+        const actions = document.createElement('div');
+        actions.className = 'record-actions';
+        const editButton = document.createElement('button');
+        editButton.className = 'button button-secondary';
+        editButton.type = 'button';
+        editButton.textContent = 'Edit';
+        editButton.addEventListener('click', () => beginEdit(record));
+        const deleteButton = document.createElement('button');
+        deleteButton.className = 'button button-secondary';
+        deleteButton.type = 'button';
+        deleteButton.textContent = 'Delete';
+        deleteButton.addEventListener('click', async () => {
+          if (!window.confirm(`Delete the record for ${record.student_name}?`)) return;
+          try {
+            await apiRequest(`rest/v1/student_achievement_records?id=eq.${encodeURIComponent(record.id)}`, {
+              method: 'DELETE'
+            });
+            if (editingRecordId === record.id) clearEdit();
+            await loadRecords();
+          } catch (error) {
+            setRecordsStatus(`Could not delete the record: ${error.message}`);
+          }
+        });
+        actions.append(editButton, deleteButton);
+        card.append(actions);
+      }
+      recordsList.append(card);
+    }
+    setRecordsStatus('Achievement records are up to date.');
+  };
+
+  if (!config?.url || !config?.anonKey || config.url.includes('YOUR-PROJECT')) {
+    recordsBalance.textContent = `${formatPoints.format(openingBalance)} LDAPoints (opening balance)`;
+    setRecordsStatus('Shared records are not configured yet. Follow the Supabase setup steps in README.md to connect this page.');
+    loginForm.hidden = true;
+  } else {
+    loadRecords().catch((error) => {
+      recordsBalance.textContent = `${formatPoints.format(openingBalance)} LDAPoints (opening balance)`;
+      setRecordsStatus(`Could not load shared records: ${error.message}`);
+    });
+
+    loginForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const submitButton = loginForm.querySelector('button[type="submit"]');
+      submitButton.disabled = true;
+      setRecordsStatus('Signing in…');
+      try {
+        const formData = new FormData(loginForm);
+        const session = await apiRequest('auth/v1/token?grant_type=password', {
+          method: 'POST',
+          body: JSON.stringify({
+            email: formData.get('email'),
+            password: formData.get('password')
+          })
+        });
+        if (session.user?.app_metadata?.student_records_staff !== true) {
+          loginForm.reset();
+          await loadRecords();
+          setRecordsStatus('This account is not authorized to manage achievement records. Contact a site administrator.');
+          return;
+        }
+        accessToken = session.access_token;
+        loginForm.hidden = true;
+        staffControls.hidden = false;
+        loginForm.reset();
+        await loadRecords();
+      } catch (error) {
+        setRecordsStatus(`Sign-in failed: ${error.message}`);
+      } finally {
+        submitButton.disabled = false;
+      }
+    });
+
+    document.querySelector('#records-sign-out').addEventListener('click', () => {
+      accessToken = null;
+      staffControls.hidden = true;
+      loginForm.hidden = false;
+      clearEdit();
+      loadRecords().catch((error) => setRecordsStatus(`Could not load shared records: ${error.message}`));
+      setRecordsStatus('Signed out.');
+    });
+
+    cancelEditButton.addEventListener('click', clearEdit);
+    recordsForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const submitButton = recordsForm.querySelector('button[type="submit"]');
+      const formData = new FormData(recordsForm);
+      const pointChange = Number(formData.get('points'));
+      if (!Number.isSafeInteger(pointChange) || pointChange === 0) {
+        setRecordsStatus('Enter a non-zero whole number of LDAPoints. Use a negative number to subtract.');
+        return;
+      }
+      submitButton.disabled = true;
+      const record = {
+        student_name: String(formData.get('studentName')).trim(),
+        ldapoints_delta: pointChange,
+        grade: String(formData.get('grade')).trim() || null,
+        agenda: String(formData.get('agenda')).trim() || null
+      };
+      try {
+        const query = editingRecordId
+          ? `rest/v1/student_achievement_records?id=eq.${encodeURIComponent(editingRecordId)}`
+          : 'rest/v1/student_achievement_records';
+        await apiRequest(query, {
+          method: editingRecordId ? 'PATCH' : 'POST',
+          headers: { Prefer: 'return=representation' },
+          body: JSON.stringify(record)
+        });
+        clearEdit();
+        await loadRecords();
+      } catch (error) {
+        setRecordsStatus(`Could not save the record: ${error.message}`);
+      } finally {
+        submitButton.disabled = false;
+      }
+    });
+  }
+}
+
 const subscriptionForm = document.querySelector('#subscription-form');
 subscriptionForm?.addEventListener('submit', (event) => {
   event.preventDefault();
