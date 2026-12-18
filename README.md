@@ -19,7 +19,7 @@ Open `index.html` in a browser or enable GitHub Pages from repository Settings â
 
 ## Shared student achievement records
 
-The Property Material / Folio page shows 457,234 LDAPoints for the opening balance. A positive-only record set uses 457,233 plus the positive adjustments; a negative-only record set uses 457,235 minus the negative adjustments; mixed records use 457,234 plus their signed adjustments. Visitors can view records, while Supabase staff accounts marked with the `student_records_staff` app-metadata claim can add, edit, and delete them.
+The Property Material / Folio page shows 457,239 LDAPoints for the opening balance. A positive-only record set uses 457,238 plus the positive adjustments; a negative-only record set uses 457,240 minus the negative adjustments; mixed records use 457,239 plus their signed adjustments. Visitors can view records, while Supabase staff accounts marked with the `student_records_staff` app-metadata claim can add, edit, and delete them.
 
 To enable shared records:
 
