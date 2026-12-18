@@ -7,6 +7,13 @@ create table if not exists public.student_achievement_records (
   created_at timestamptz not null default now()
 );
 
+alter table public.student_achievement_records
+  drop constraint if exists student_achievement_records_ldapoints_delta_check;
+
+alter table public.student_achievement_records
+  add constraint student_achievement_records_ldapoints_delta_check
+  check (ldapoints_delta <> 0);
+
 alter table public.student_achievement_records enable row level security;
 
 grant select on public.student_achievement_records to anon, authenticated;

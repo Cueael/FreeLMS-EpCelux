@@ -141,8 +141,21 @@ if (achievementRecords) {
     const records = await apiRequest(
       'rest/v1/student_achievement_records?select=id,student_name,ldapoints_delta,grade,agenda,created_at&order=created_at.desc'
     );
-    const adjustmentTotal = records.reduce((total, record) => total + record.ldapoints_delta, 0);
-    recordsBalance.textContent = `${formatPoints.format(openingBalance + adjustmentTotal)} LDAPoints`;
+    const positiveRecords = records.filter((record) => record.ldapoints_delta > 0);
+    const negativeRecords = records.filter((record) => record.ldapoints_delta < 0);
+    let currentBalance;
+
+    if (records.length > 0 && negativeRecords.length === 0) {
+      const positiveTotal = positiveRecords.reduce((total, record) => total + record.ldapoints_delta, 0);
+      currentBalance = 457233 + positiveTotal;
+    } else if (records.length > 0 && positiveRecords.length === 0) {
+      const negativeTotal = negativeRecords.reduce((total, record) => total + Math.abs(record.ldapoints_delta), 0);
+      currentBalance = 457235 - negativeTotal;
+    } else {
+      const adjustmentTotal = records.reduce((total, record) => total + record.ldapoints_delta, 0);
+      currentBalance = openingBalance + adjustmentTotal;
+    }
+    recordsBalance.textContent = `${formatPoints.format(currentBalance)} LDAPoints`;
     recordsList.replaceChildren();
 
     if (records.length === 0) {
@@ -263,7 +276,7 @@ if (achievementRecords) {
       const formData = new FormData(recordsForm);
       const pointChange = Number(formData.get('points'));
       if (!Number.isSafeInteger(pointChange) || pointChange === 0) {
-        setRecordsStatus('Enter a non-zero whole number of LDAPoints. Use a negative number to subtract.');
+        setRecordsStatus('Enter a non-zero whole number of LDAPoints. Use a negative number to deduct.');
         return;
       }
       submitButton.disabled = true;

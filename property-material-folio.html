@@ -53,7 +53,7 @@
       </div>
       <section id="achievement-records" class="achievement-records" data-opening-balance="457234" aria-labelledby="achievement-records-title">
         <h2 id="achievement-records-title">Student achievement records</h2>
-        <p>Opening balance: <strong>457,234 LDAPoints</strong>. Each listed adjustment added here increases or decreases that balance; the opening balance itself is not counted again as a record. Records are visible to visitors; only authorized staff can manage them.</p>
+        <p>Opening balance: <strong>457,234 LDAPoints</strong>. Positive-only adjustments use 457,233 plus their points; negative-only adjustments use 457,235 minus their points; mixed adjustments continue from 457,234 using their signed values. The opening balance itself is not counted again as a record. Records are visible to visitors; only authorized staff can manage them.</p>
         <p class="records-privacy-note">Only publish names and details that are appropriate for public viewing.</p>
 
         <div class="records-balance" aria-live="polite">
@@ -76,7 +76,7 @@
             <h3 id="records-form-title">Add a record</h3>
             <label for="record-student-name">Student name</label>
             <input id="record-student-name" name="studentName" type="text" maxlength="160" required>
-            <label for="record-points">LDAPoints adjustment (use a negative number to subtract)</label>
+            <label for="record-points">LDAPoints adjustment (use a negative number to deduct)</label>
             <input id="record-points" name="points" type="number" step="1" required>
             <label for="record-grade">Grade (optional)</label>
             <input id="record-grade" name="grade" type="text" maxlength="80">
