@@ -11,6 +11,10 @@ Contact: [Epelux@gmail.Com](mailto:Epelux@gmail.Com)
 - `innet.html` — InNET
 - `community-events.html` — Community Events
 
+## Project publication
+
+- [LDAPoints Project Allocation Note](LDAPOINTS-PROJECT-NOTE.md) — clearly labeled calculation and budgeting proposal; not a verified ownership or payout record.
+
 Open `index.html` in a browser or enable GitHub Pages from repository Settings → Pages.
 
 ## Shared student achievement records
