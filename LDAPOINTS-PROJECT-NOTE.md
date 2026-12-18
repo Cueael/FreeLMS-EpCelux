@@ -2,7 +2,7 @@
 
 ## Status
 
-This is a public calculation and budgeting proposal. It does not confirm ownership, funding availability, authorization, or an actual payout.
+This is a public calculation and budgeting proposal. It does not confirm ownership, funding availability, authorization, or an actual payout. The figures below are user-provided and have not been independently verified.
 
 ## Stated public record
 
@@ -13,8 +13,6 @@ The shared project record states:
 - Certificate number: 30152
 - Mr. ADJISSO Eric: 24 LDAPoints at Grade 100%
 - Jonas Brisseau: 52 LDAPoints at Grade 19%
-
-These values and institutional references are user-provided and have not been independently verified.
 
 ## Stated arithmetic example
 
@@ -36,11 +34,20 @@ Applying Jonas Brisseau's stated 19% factor:
 19% x $1,312.422076... = $249.360194...
 ```
 
-Rounded to cents: **$249.36**.
+Rounded to cents: **$249.36**. This is a calculation only, not confirmation of payment entitlement.
+
+## Proposed five-point adjustment
+
+The requested adjustment is to subtract 5 LDAPoints from Jonas Brisseau's stated 52 and add those 5 to the general LDAPoint balance:
+
+- Jonas: 52 - 5 = **47 LDAPoints**
+- General balance, if 457,234 is a separate balance before this transfer: 457,234 + 5 = **457,239 LDAPoints**
+
+If 457,234 instead represents the overall total and already includes Jonas's 52 points, this is an internal transfer: the overall total remains **457,234**, Jonas becomes 47, and the general balance increases by 5 from its current amount. A ledger must establish which interpretation applies before treating either figure as an updated aggregate. This is a proposed record adjustment, not a verified change to any live ledger.
 
 ## Project spending and recovery
 
-Project costs may exceed $249.36. Initial spending should be based on objective assessments of:
+Project costs may exceed a modeled allocation. Initial spending should be based on objective assessments of:
 
 - city or rural location
 - land title and permitted use
