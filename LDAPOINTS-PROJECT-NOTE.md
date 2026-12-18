@@ -8,24 +8,24 @@ This is a public calculation and budgeting proposal. It does not confirm ownersh
 
 The shared project record states:
 
-- Total LDAPoints: 457,234
+- Total LDAPoints: 457,239
 - Stated reference value: $25,000,000 USD
 - Certificate number: 30152
 - Mr. ADJISSO Eric: 24 LDAPoints at Grade 100%
-- Jonas Brisseau: 52 LDAPoints at Grade 19%
+- Jonas Brisseau: 47 LDAPoints at Grade 19%
 
 ## Stated arithmetic example
 
 The unit value attributed to the total record is:
 
 ```text
-$25,000,000 / 457,234 = $54.674539... per LDAPoint
+$25,000,000 / 457,239 = $54.674539... per LDAPoint
 ```
 
 Using the stated 24-LDAPoint Eric reference amount:
 
 ```text
-24 / 457,234 x $25,000,000 = $1,312.422076...
+24 / 457,239 x $25,000,000 = $1,312.422076...
 ```
 
 Applying Jonas Brisseau's stated 19% factor:
@@ -40,10 +40,10 @@ Rounded to cents: **$249.36**. This is a calculation only, not confirmation of p
 
 The requested adjustment is to subtract 5 LDAPoints from Jonas Brisseau's stated 52 and add those 5 to the general LDAPoint balance:
 
-- Jonas: 52 - 5 = **47 LDAPoints**
-- General balance, if 457,234 is a separate balance before this transfer: 457,234 + 5 = **457,239 LDAPoints**
+- Jonas: 47 LDAPoints after the 5-point adjustment
+- General balance: **457,239 LDAPoints**
 
-If 457,234 instead represents the overall total and already includes Jonas's 52 points, this is an internal transfer: the overall total remains **457,234**, Jonas becomes 47, and the general balance increases by 5 from its current amount. A ledger must establish which interpretation applies before treating either figure as an updated aggregate. This is a proposed record adjustment, not a verified change to any live ledger.
+The overall total is now treated as 457,239; Jonas's prior 52-point balance was reduced by 5. If a different ledger interpretation applies, this is an internal transfer: the prior 457,234 total and the separate participant balances must not be mixed. A ledger must establish the complete updated participant set before treating individual balances as final. This is a proposed record adjustment, not a verified change to any live ledger.
 
 ## Project spending and recovery
 
