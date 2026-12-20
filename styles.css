@@ -79,6 +79,14 @@ main { min-height: calc(100vh - 150px); }
 .records-privacy-note { font-weight: 700; }
 .records-balance { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 24px 0; padding: 22px 26px; border-radius: 12px; background: var(--navy); color: white; }
 .records-balance strong { color: var(--gold); font-size: clamp(1.5rem, 5vw, 2.25rem); }
+.points-account-widget { position: relative; overflow: hidden; border: 1px solid rgba(242, 181, 68, 0.55); box-shadow: 0 12px 28px rgba(16, 35, 63, 0.16); }
+.points-account-widget::after { content: ""; position: absolute; right: -28px; bottom: -38px; width: 120px; height: 120px; border: 18px solid rgba(242, 181, 68, 0.12); border-radius: 50%; pointer-events: none; }
+.points-account-details, .points-account-total { position: relative; z-index: 1; display: grid; }
+.points-account-kicker { color: #dbe8ed; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+.points-account-name { color: white; font-size: clamp(1.25rem, 3vw, 1.75rem); }
+.points-account-total { text-align: right; }
+.points-account-total span { color: #dbe8ed; font-size: 0.9rem; }
+.points-account-total strong { color: var(--gold); font-size: clamp(1.5rem, 5vw, 2.25rem); }
 .records-login-form, #records-form { display: grid; gap: 12px; margin-top: 24px; padding: 24px; border: 1px solid #dde4e7; border-radius: 12px; background: white; }
 .records-login-form input, #records-form input, #records-form textarea { width: 100%; padding: 12px; border: 1px solid #bbc7cc; border-radius: 6px; font: inherit; }
 .records-login-form h3, #records-form h3 { margin: 0; color: var(--navy); }
