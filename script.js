@@ -30,6 +30,57 @@ if (achievementRecords) {
     recordsStatus.textContent = message;
   };
 
+  const renderLocalRecords = () => {
+    const localRecords = [
+      { name: 'EVIENS Celucien', ldapoints: '457,234', grade: '100%', agenda: 'Manager', todo: 'Connects all places that moves a business with FreeLMS CARIBBEAN, .LDA.' },
+      { name: 'Jonas Brisse', ldapoints: '52', grade: '19%', agenda: 'Commission communicator', todo: 'Enforce the Insight Policy CEO.' },
+      { name: 'Mr. ADJISSO Eric', ldapoints: '25', grade: '100%', agenda: 'Commission communicater in Regents Benin, Ensure America/Professors agenda', todo: 'enforce the Insight Policy CEO, to CFC Benin, IMF there in Africa and with, & EUROPEAN UNION.' },
+      { name: 'Reverend Pst. Reginald Duval', ldapoints: '25', grade: '100%', agenda: 'Commission InNET', todo: 'eWallet Insight Policy Agents Of North West Hispaniola, North Haïti.' },
+      { name: 'Cordonates General Northerns, Louis Ostain #VIKTWA SOLUTION FormLEIN', ldapoints: '25', grade: '100%', agenda: 'L’Etat & State agent', todo: 'CG. Native empower the Insight Policy CEO.' }
+    ];
+    const searchLabel = document.createElement('label');
+    searchLabel.htmlFor = 'local-record-search';
+    searchLabel.textContent = 'Search records by student name or agenda';
+    const searchInput = document.createElement('input');
+    searchInput.id = 'local-record-search';
+    searchInput.type = 'search';
+    searchInput.placeholder = 'Enter a student name or agenda';
+    searchInput.setAttribute('aria-controls', 'records-list');
+    searchInput.className = 'record-search';
+    recordsList.before(searchLabel, searchInput);
+
+    const render = () => {
+      const query = searchInput.value.trim().toLocaleLowerCase();
+      const matches = localRecords.filter((record) =>
+        `${record.name} ${record.agenda}`.toLocaleLowerCase().includes(query)
+      );
+      recordsList.replaceChildren();
+      if (matches.length === 0) {
+        const emptyMessage = document.createElement('p');
+        emptyMessage.textContent = 'No student records match your search.';
+        recordsList.append(emptyMessage);
+        return;
+      }
+      for (const record of matches) {
+        const card = document.createElement('article');
+        card.className = 'notice-card';
+        const name = document.createElement('h3');
+        name.textContent = record.name;
+        card.append(name);
+        for (const [label, value] of [['LDAPoints', record.ldapoints], ['Grade', record.grade], ['Agenda', record.agenda], ['To do', record.todo]]) {
+          const detail = document.createElement('p');
+          const labelElement = document.createElement('strong');
+          labelElement.textContent = `${label}: `;
+          detail.append(labelElement, document.createTextNode(value));
+          card.append(detail);
+        }
+        recordsList.append(card);
+      }
+    };
+    searchInput.addEventListener('input', render);
+    render();
+  };
+
   const apiRequest = async (path, options = {}) => {
     const response = await fetch(`${config.url.replace(/\/+$/, '')}/${path}`, {
       ...options,
@@ -157,7 +208,8 @@ if (achievementRecords) {
 
   if (!config?.url || !config?.anonKey || config.url.includes('YOUR-PROJECT')) {
     recordsBalance.textContent = `${formatPoints.format(openingBalance)} LDAPoints (opening balance)`;
-    setRecordsStatus('Shared records are not configured yet. Follow the Supabase setup steps in README.md to connect this page.');
+    renderLocalRecords();
+    setRecordsStatus('Showing previously listed records. These entries are user-provided and unverified, and are not synced with the shared database. Follow the Supabase setup steps in README.md to connect this page.');
     loginForm.hidden = true;
   } else {
     loadRecords().catch((error) => {
