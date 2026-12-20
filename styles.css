@@ -62,6 +62,8 @@ main { min-height: calc(100vh - 150px); }
 .card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .card { padding: 28px; border: 1px solid #dde4e7; border-radius: 12px; background: white; }
 .card h2, .card h3 { color: var(--navy); }
+.eptrades-call-link { display: grid; justify-items: start; gap: 12px; margin: 18px 0; color: inherit; text-decoration: none; }
+.eptrades-call-link img { display: block; width: min(100%, 360px); height: auto; border-radius: 8px; }
 .page-heading { padding: 78px 8%; background: linear-gradient(135deg, var(--navy), var(--blue)); color: white; }
 .page-heading h1 { color: white; }
 .page-heading .eyebrow { color: var(--gold); }
