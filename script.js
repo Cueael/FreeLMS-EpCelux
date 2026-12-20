@@ -32,7 +32,7 @@ if (achievementRecords) {
 
   const renderLocalRecords = () => {
     const localRecords = [
-      { name: 'EVIENS Celucien', ldapoints: '457,234', grade: '100%', agenda: 'Manager', todo: 'Connects all places that moves a business with FreeLMS CARIBBEAN, .LDA.' },
+      { name: 'EVIENS Celucien', ldapoints: '457,234', grade: '100%', agenda: 'Manager', todo: 'Connects all places that moves a business with FreeLMS CARIBBEAN, .LDA.', photo: 'assets/eviens-celucien.jpg' },
       { name: 'Jonas Brisse', ldapoints: '52', grade: '19%', agenda: 'Commission communicator', todo: 'Enforce the Insight Policy CEO.' },
       { name: 'Mr. ADJISSO Eric', ldapoints: '25', grade: '100%', agenda: 'Commission communicater in Regents Benin, Ensure America/Professors agenda', todo: 'enforce the Insight Policy CEO, to CFC Benin, IMF there in Africa and with, & EUROPEAN UNION.' },
       { name: 'Reverend Pst. Reginald Duval', ldapoints: '25', grade: '100%', agenda: 'Commission InNET', todo: 'eWallet Insight Policy Agents Of North West Hispaniola, North Haïti.' },
@@ -64,6 +64,14 @@ if (achievementRecords) {
       for (const record of matches) {
         const card = document.createElement('article');
         card.className = 'notice-card';
+        if (record.photo) {
+          const photo = document.createElement('img');
+          photo.className = 'achievement-record-photo';
+          photo.src = record.photo;
+          photo.alt = `Portrait of ${record.name}`;
+          photo.loading = 'lazy';
+          card.append(photo);
+        }
         const name = document.createElement('h3');
         name.textContent = record.name;
         card.append(name);
@@ -155,6 +163,14 @@ if (achievementRecords) {
     for (const record of records) {
       const card = document.createElement('article');
       card.className = 'notice-card';
+      if (record.student_name.trim().toLocaleLowerCase() === 'eviens celucien') {
+        const photo = document.createElement('img');
+        photo.className = 'achievement-record-photo';
+        photo.src = 'assets/eviens-celucien.jpg';
+        photo.alt = 'Portrait of EVIENS Celucien';
+        photo.loading = 'lazy';
+        card.append(photo);
+      }
       const name = document.createElement('h3');
       name.textContent = record.student_name;
       card.append(name);
