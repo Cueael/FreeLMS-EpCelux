@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>XeCpanel | FreeLMS Caribbean</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="supabase-config.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -111,11 +112,44 @@
         <p><small>Recipients: USUANELaDea@Yahoo.Com and EpCeluX@Gmail.Com. After the email application opens, attach the document or photo manually before sending.</small></p>
       </div>
 
-      <div class="notice-card">
-        <h3>Student achievement records</h3>
-        <p>457,239 LDAPoints are associated with XeCpress and the related multicolor document, with an amount described as more than $25 million USD. The stated grade is 457,239 = 85% cash, with certificate number 30152, Paris, France, European Union, and United States port potentials.</p>
-        <p><a href="https://chatgpt.com/share/6b1251b0-c108-83ea-aa49-df3aac69ec25?ogimg=multicolor" target="_blank" rel="noopener noreferrer">View the linked ChatGPT AI record</a>.</p>
-      </div>
+      <section id="achievement-records" class="achievement-records" data-opening-balance="457239" aria-labelledby="achievement-records-title">
+        <h2 id="achievement-records-title">Student achievement records</h2>
+        <p>457,239 LDAPoints are associated with XeCpress and the related multicolor document, with a user-described amount of more than $25 million USD. The supplied grade statement is 457,239 = 85% cash, with certificate number 30152, Paris, France, European Union, and United States port potentials. These figures are not independently verified.</p>
+        <p>Shared adjustments use a single public balance. The opening balance is not counted again as a record.</p>
+        <p class="records-privacy-note">Only publish names and details that are appropriate for public viewing.</p>
+
+        <div class="records-balance" aria-live="polite">
+          <span>Current LDAPoints balance</span>
+          <strong id="records-balance-value">Loading…</strong>
+        </div>
+        <p id="records-status" role="status" aria-live="polite"></p>
+
+        <form id="records-login-form" class="records-login-form">
+          <h3>Staff sign in</h3>
+          <label for="records-email">Staff email</label>
+          <input id="records-email" name="email" type="email" autocomplete="username" required>
+          <label for="records-password">Password</label>
+          <input id="records-password" name="password" type="password" autocomplete="current-password" required>
+          <button class="button" type="submit">Sign in to manage records</button>
+        </form>
+        <div id="records-staff-controls" hidden>
+          <button id="records-sign-out" class="button button-secondary" type="button">Sign out</button>
+          <form id="records-form">
+            <h3 id="records-form-title">Add a record</h3>
+            <label for="record-student-name">Student name</label>
+            <input id="record-student-name" name="studentName" type="text" maxlength="160" required>
+            <label for="record-points">LDAPoints adjustment (use a negative number to deduct)</label>
+            <input id="record-points" name="points" type="number" step="1" required>
+            <label for="record-grade">Grade (optional)</label>
+            <input id="record-grade" name="grade" type="text" maxlength="80">
+            <label for="record-agenda">Agenda or note (optional)</label>
+            <textarea id="record-agenda" name="agenda" rows="3" maxlength="1000"></textarea>
+            <button class="button" type="submit">Save record</button>
+            <button id="records-cancel-edit" class="button button-secondary" type="button" hidden>Cancel edit</button>
+          </form>
+        </div>
+        <div id="records-list" class="records-list" aria-live="polite"></div>
+      </section>
 
       <div class="notice-card" aria-labelledby="fund-ownership-document-title">
         <h3 id="fund-ownership-document-title">User-provided fund ownership document (unverified)</h3>

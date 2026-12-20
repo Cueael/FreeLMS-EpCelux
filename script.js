@@ -11,69 +11,6 @@ if (footerParagraph) {
   footerParagraph.innerHTML = '© 2026 FreeLMS CARIBBEAN, .LDA · <a href="mailto:es43643764intlmonchecksedu@gmail.com">es43643764intlmonchecksedu@gmail.com</a>. Since 4th Of 07 2021';
 }
 
-if (window.location.pathname.toLowerCase().endsWith('/xecpanel.html')) {
-  const studentRecords = [
-    { name: 'EVIENS Celucien', ldapoints: '457,234', grade: '100%', agenda: 'Manager', todo: 'Connects all places that moves a business with FreeLMS CARIBBEAN, .LDA.' },
-    { name: 'Jonas Brisse', ldapoints: '52', grade: '19%', agenda: 'Commission communicator', todo: 'Enforce the Insight Policy CEO.' },
-    { name: 'Mr. ADJISSO Eric', ldapoints: '25', grade: '100%', agenda: 'Commission communicater in Regents Benin, Ensure America/Professors agenda', todo: 'enforce the Insight Policy CEO, to CFC Benin, IMF there in Africa and with, & EUROPEAN UNION.' },
-    { name: 'Reverend Pst. Reginald Duval', ldapoints: '25', grade: '100%', agenda: 'Commission InNET', todo: 'eWallet Insight Policy Agents Of North West Hispaniola, North Haïti.' },
-    { name: 'Cordonates General Northerns, Louis Ostain #VIKTWA SOLUTION FormLEIN', ldapoints: '25', grade: '100%', agenda: 'L’Etat & State agent', todo: 'CG. Native empower the Insight Policy CEO.' }
-  ];
-
-  const recordsSection = document.createElement('section');
-  recordsSection.className = 'section narrow';
-  const recordsHeading = document.createElement('h2');
-  recordsHeading.textContent = 'Student achievement records';
-  recordsSection.append(recordsHeading);
-
-  const searchLabel = document.createElement('label');
-  searchLabel.htmlFor = 'student-record-search';
-  searchLabel.textContent = 'Search records by student name or agenda';
-  const searchInput = document.createElement('input');
-  searchInput.id = 'student-record-search';
-  searchInput.type = 'search';
-  searchInput.placeholder = 'Enter a student name or agenda';
-  searchInput.setAttribute('aria-controls', 'student-record-results');
-  recordsSection.append(searchLabel, searchInput);
-
-  const resultsContainer = document.createElement('div');
-  resultsContainer.id = 'student-record-results';
-  resultsContainer.setAttribute('aria-live', 'polite');
-  recordsSection.append(resultsContainer);
-
-  const renderRecords = (query = '') => {
-    const normalizedQuery = query.trim().toLocaleLowerCase();
-    const matchingRecords = studentRecords.filter((record) =>
-      `${record.name} ${record.agenda}`.toLocaleLowerCase().includes(normalizedQuery)
-    );
-    resultsContainer.replaceChildren();
-    if (matchingRecords.length === 0) {
-      const noResults = document.createElement('p');
-      noResults.textContent = 'No student records match your search.';
-      resultsContainer.append(noResults);
-      return;
-    }
-    for (const record of matchingRecords) {
-      const card = document.createElement('article');
-      card.className = 'notice-card';
-      const name = document.createElement('h3');
-      name.textContent = record.name;
-      card.append(name);
-      for (const [label, value] of [['LDAPoints', record.ldapoints], ['Grade', record.grade], ['Agenda', record.agenda], ['To do', record.todo]]) {
-        const detail = document.createElement('p');
-        const labelElement = document.createElement('strong');
-        labelElement.textContent = `${label}: `;
-        detail.append(labelElement, document.createTextNode(value));
-        card.append(detail);
-      }
-      resultsContainer.append(card);
-    }
-  };
-  searchInput.addEventListener('input', () => renderRecords(searchInput.value));
-  renderRecords();
-  document.querySelector('main')?.append(recordsSection);
-}
-
 const achievementRecords = document.querySelector('#achievement-records');
 if (achievementRecords) {
   const openingBalance = Number(achievementRecords.dataset.openingBalance);
